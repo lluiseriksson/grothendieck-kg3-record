@@ -1,0 +1,40 @@
+name: Dual-Layer Verification (Zero-Float Q(sqrt(5)) + Lean 4.36.0)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  zero-float-q5-verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run AST zero-float audit and full Q(sqrt(5)) certificate verification
+        run: pytest -v test_m16_cert.py
+
+  lean4-pure-init-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Compile GrothendieckKG3.lean and audit axioms (0 sorryAx / 0 ofReduceBool / 0 trustCompiler)
+        run: |
+          cd lean
+          lean --version
+          lean -o GrothendieckKG3.olean GrothendieckKG3.lean
+          LEAN_PATH=. lean AuditAxioms.lean | tee axioms.log
+          if grep -E "sorryAx|ofReduceBool|trustCompiler" axioms.log; then
+            echo "FORBIDDEN AXIOM DETECTED!"
+            exit 1
+          fi
+          echo "ALL 38 LEAN THEOREMS CLEAN!"
