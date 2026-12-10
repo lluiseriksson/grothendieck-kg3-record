@@ -57,7 +57,7 @@ N_dense = np.linspace(580, 1550, 200)
 # Exact Fejes Toth asymptotic ceiling: 1 - 8*pi / (3*sqrt(3)*(N-2))
 ft_def_dense = (8.0 * math.pi / (3.0 * math.sqrt(3.0))) / (N_dense - 2.0)
 
-ax1.plot(N_dense, ft_def_dense * 1e3, "--", color="#222222", lw=1.4, label=r"Fejes Tóth bound $\frac{8\pi}{3\sqrt{3}(N-2)}$")
+ax1.plot(N_dense, ft_def_dense * 1e3, "--", color="#222222", lw=1.4, label=r"Fejes Tóth asymptotic est. $\frac{8\pi}{3\sqrt{3}(N-2)}$")
 ax1.plot(Ns_opt, (1.0 - r2_flat_opt) * 1e3, "o-", color="#7f7f7f", lw=1.6, ms=6, label=r"Flat icosahedral subdivision ($p=1$)")
 ax1.plot(Ns_opt, (1.0 - r2_warp_opt) * 1e3, "s-", color="#1f77b4", lw=1.7, ms=6, label=r"Barycentric warp ($p=0.94$)")
 ax1.plot(Ns_opt, (1.0 - r2_lse_opt) * 1e3, "D-", color="#d62728", lw=2.0, ms=6.5, label=r"LSE minimax in $\mathbb{Q}(\sqrt{5})^3$ (exact)")
@@ -123,8 +123,8 @@ ub_z = ub_kg[1:]
 col_z = colors[1:]
 
 bars = ax1.bar(x_z, [u - lb_kg for u in ub_z], bottom=lb_kg, width=0.56, color=col_z, edgecolor="#111111", lw=0.8, alpha=0.9)
-ax1.axhline(lb_kg, color="#111111", ls="--", lw=1.3, label=r"Lower bound $K_G(3) \geq 1.4367$ (Diviánszky et al. 2017)")
-ax1.axhline(1.453435412225, color="#d97706", ls=":", lw=1.2, label=r"Prior record $1.453435$ (Pullagurla, Dec 2026)")
+ax1.axhline(lb_kg, color="#111111", ls="--", lw=1.3, label=r"Lower bound $K_G(3) \geq 1.4367$ (Designolle et al. 2023)")
+ax1.axhline(1.453435412225, color="#d97706", ls=":", lw=1.2, label=r"Unrefereed preprint $1.453435$ (Pullagurla, Dec 2026)")
 for xi, u in zip(x_z, ub_z):
     ax1.text(xi, u + 0.00055, f"{u:.6f}" if u < 1.454 else f"{u:.4f}", ha="center", va="bottom", fontsize=8.3,
              fontweight="bold" if xi == 4 else "normal", color="#991b1b" if xi == 4 else "#111111")
@@ -141,7 +141,7 @@ vw_ub = 1.0 / lb_kg  # 0.6960395...
 vw_lb = [1.0 / u for u in ub_z]
 ax2.bar(x_z, [vw_ub - v for v in vw_lb], bottom=vw_lb, width=0.56, color=col_z, edgecolor="#111111", lw=0.8, alpha=0.9)
 ax2.axhline(vw_ub, color="#111111", ls="--", lw=1.3, label=r"Upper bound $v_W(2) \leq 0.696040$ (Bell violation)")
-ax2.axhline(1.0 / 1.453435412225, color="#d97706", ls=":", lw=1.2, label=r"Prior LHV record $0.688025$ (Dec 2026)")
+ax2.axhline(1.0 / 1.453435412225, color="#d97706", ls=":", lw=1.2, label=r"Unrefereed preprint $0.688025$ (Dec 2026)")
 for xi, v in zip(x_z, vw_lb):
     ax2.text(xi, v - 0.00035, f"{v:.6f}" if xi >= 2 else f"{v:.4f}", ha="center", va="top", fontsize=8.3,
              fontweight="bold" if xi == 4 else "normal", color="#991b1b" if xi == 4 else "#111111")
@@ -149,7 +149,7 @@ ax2.set_xticks(x_z)
 ax2.set_xticklabels(lbl_z, fontsize=8.2)
 ax2.set_ylim(0.6805, 0.6980)
 ax2.set_ylabel(r"Certified LHV visibility threshold $v_W(2) = 1/K_G(3)$")
-ax2.set_title(r"(b) Two-Qubit Werner State LHV Threshold $v_W(2)$ (15.45% gap closed)")
+ax2.set_title(r"(b) Two-Qubit Werner State LHV Threshold $v_W(2)$ (20.5% vs 2023)")
 ax2.grid(True, axis="y", ls=":", alpha=0.5)
 ax2.legend(loc="lower right", fontsize=8.2, frameon=True)
 
